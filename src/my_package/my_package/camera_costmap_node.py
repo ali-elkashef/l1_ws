@@ -24,7 +24,7 @@ class CameraCostmapNode(Node):
         self.camera_map = np.zeros((self.map_size, self.map_size), dtype=np.int8)
 
         self.camera_sub = self.create_subscription(
-            PointCloud2, '/rosbot/camera_depth/point_cloud', self.pointcloud_callback, 10)
+            PointCloud2, '/oak/points', self.pointcloud_callback, 10)
 
         self.camera_pub = self.create_publisher(OccupancyGrid, '/camera_map', 10)
 
